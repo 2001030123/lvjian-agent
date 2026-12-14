@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 580" font-family="Microsoft YaHei, sans-serif" fill="#24483b">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#22889a"/></marker></defs>
+<rect width="880" height="580" fill="#faf9f2"/><text x="54" y="56" font-size="27" font-weight="bold">庭院住宅改造　/　首层示意</text><path d="M790 80V32L781 52H799L790 32" stroke="#24483b" fill="none" stroke-width="3"/><text x="809" y="52" font-size="18">北</text>
+<path d="M90 122H770V452H90Z M320 206H532V362H320Z" fill="#fff" stroke="#253930" stroke-width="8"/><path d="M320 122V206M320 362V452M532 122V206M532 362V452M532 279H606M652 279H770" stroke="#253930" stroke-width="5"/>
+<path d="M120 122H279M362 122H492M584 122H720M119 452H276M362 452H492M579 452H720M320 241V332M532 230V264" stroke="#83bec2" stroke-width="9"/>
+<rect x="325" y="211" width="202" height="146" fill="#dce7ce"/><circle cx="424" cy="260" r="36" fill="#a6c59e"/><circle cx="443" cy="247" r="24" fill="#7da87c"/>
+<g font-size="21" text-anchor="middle"><text x="428" y="332">保留庭院</text><text x="143" y="298">客厅</text><text x="650" y="211">卧室</text><text x="650" y="374">餐厨</text><text x="427" y="172">北廊</text><text x="427" y="412">南廊</text></g>
+<path d="M214 493V86M617 493Q550 360 625 300T691 86" stroke="#22889a" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#arr)" fill="none"/>
+<g font-size="18"><text x="249" y="101">北窗</text><text x="247" y="486">南窗</text><text x="90" y="544" fill="#22889a">虚线表示预想通风路径</text><text x="770" y="544" text-anchor="end">教学示意图 · 非施工图</text></g></svg>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="color-scheme" content="light">
+  <title>绿建大师 · 设计工作台</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="roles.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="shell">
+    <aside id="sidebar"></aside>
+    <main id="desk"></main>
+    <section id="context" aria-label="上下文交互区"></section>
+  </div>
+  <input id="upload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+  <dialog id="viewer" aria-label="图片预览"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Local working and generated content
+.work/
+.screenshots/
+.trae/
+.trae-html-share-packages/
+
+# Packaged classroom demos / release artifacts
+*.zip
+
+# Local environment
+.env
+.env.*
+!.env.example
