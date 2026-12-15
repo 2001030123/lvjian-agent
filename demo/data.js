@@ -36,6 +36,686 @@ const burkinaAsset = ([title,file,imageId]) => ({
   url:'https://www.gooood.cn/burkina-institute-of-technology-burkina-faso-by-kere-architecture.htm',
   source:'谷德设计网 · 布基纳理工学院', credit:'Kéré Architecture', status:'已收录'
 });
+const caseOverrides = {
+  "rp0": {
+    "url": "https://www.centrepompidou.fr/en/centre-pompidou-is-transforming-itself/renovation-project-centre-pompidou-2030",
+    "source": "Centre Pompidou renovation project",
+    "credit": "Centre Pompidou / RPBW",
+    "design": "把结构、设备、交通和公共活动组织成一座可变的文化基础设施，外露系统使室内获得大跨度与可重新编排的自由度。",
+    "concept": "让建筑的运行系统成为城市界面的一部分，空间可以随展览、表演和公共活动变化。",
+    "green": "外露设备便于检修、替换和升级，建筑长期改造资料同时显示立面维护、石棉处理和热工更新带来的成本，绿色价值必须与全寿命维护一起评估。",
+    "site": "建筑以广场、街道和公共交通联系巴黎市中心，前广场承担集散、停留和大型活动，城市公共性是场地组织的核心。",
+    "technical": "钢结构、外置设备管线、公共交通桁架和可移动隔断共同形成可变空间；应核对防火、噪声、设备保温、防腐和检修通道。"
+  },
+  "rp1": {
+    "url": "https://www.archdaily.com/171974/ad-classics-menil-collection-renzo-piano",
+    "source": "ArchDaily AD Classics / Fondazione Renzo Piano",
+    "credit": "Renzo Piano Building Workshop / Fondazione Renzo Piano / ArchDaily",
+    "design": "在休斯敦强日照和湿热气候中，用屋面滤光系统提供适合艺术品的柔和天光，同时保持展厅的连续性。",
+    "concept": "把自然光处理成可控制的展览材料，光线质量、紫外线防护和展品保护共同决定屋面剖面。",
+    "green": "约三百片铁筋混凝土屋面叶片承担滤光和隔热作用，减少对单一人工照明的依赖是设计意图，不能直接等同于运行节能。",
+    "site": "低层体量嵌入休斯敦住宅区和树木环境，建筑、庭院和步行路径共同形成安静的展览场地。",
+    "technical": "屋面叶片、反射板、玻璃层和电子调节系统需要共同校核照度、眩光、紫外线、结露、清洁和故障维护。"
+  },
+  "rp2": {
+    "url": "https://www.rpbw.com/project/kansai-international-airport",
+    "source": "RPBW / Kansai International Airport",
+    "credit": "Renzo Piano Building Workshop",
+    "design": "在人工岛和超长航站楼条件下，用连续屋面剖面、清晰流线和轻型结构组织旅客、设备与空侧交通。",
+    "concept": "把机场看作可扩展的连续基础设施，屋面几何同时回应大跨度、地震、海风和空间导向。",
+    "green": "连续剖面和气流研究为减少大空间气流组织的复杂度提供设计路径，但机场能耗和填海生态影响不能由形体直接推断。",
+    "site": "人工岛的地基沉降、地震、海风、盐雾和空陆侧分区决定结构、围护、排水和运行边界。",
+    "technical": "轻钢结构、连续拱形屋面、长距离步行系统和机场设备系统需要同时核对沉降适应、消防分区、疏散和维护。"
+  },
+  "rp3": {
+    "url": "https://www.rpbw.com/project/beyeler-foundation-museum",
+    "source": "RPBW / Beyeler Foundation Museum",
+    "credit": "Renzo Piano Building Workshop",
+    "design": "以多层玻璃屋面和深出檐把自然光引入展厅，兼顾艺术品保护、观者体验和夏季遮阳。",
+    "concept": "将屋面做成滤光、遮阳和空间尺度控制的一体化环境构件，而不是把天窗作为后加设备。",
+    "green": "多层玻璃屋面与出檐有助于利用漫射光并控制高角度直射，实际照度、紫外线、热负荷和结露仍需按展厅运行数据核验。",
+    "site": "低矮建筑沿景观布置，展厅、庭院、树木和步行路径构成连续的艺术场地，视线和植被是重要场地资源。",
+    "technical": "玻璃屋面分层、深檐、遮阳和展陈机电必须协同设计，重点核对玻璃热工、排水、清洁、紫外线和维护通道。"
+  },
+  "rp4": {
+    "url": "https://www.rpbw.com/project/jean-marie-tjibaou-cultural-center",
+    "source": "RPBW / Jean-Marie Tjibaou Cultural Center",
+    "credit": "Renzo Piano Building Workshop",
+    "design": "以十座沿海展开的棚屋式体量回应卡纳克文化、热带海风和公共文化活动。",
+    "concept": "把地方文化叙事、海岸地形和气候响应叠合到空间序列中，文化表达不依赖表面装饰。",
+    "green": "双层木百叶表皮、斜向开口和风洞研究构成自然通风与遮阳的设计路径，湿热环境下的舒适性和机械系统运行仍需实测。",
+    "site": "半岛地形、海风、盐雾、植被和水岸视线决定组团朝向、间距和公共路径，场地生态与文化使用都需纳入决策。",
+    "technical": "木肋、百叶、连接件和耐候处理要同时满足抗风、耐白蚁、盐雾防护、排水、检修和替换要求。"
+  },
+  "rp5": {
+    "url": "https://www.rpbw.com/project/california-academy-of-sciences",
+    "source": "RPBW / Arup / California Academy of Sciences",
+    "credit": "Renzo Piano Building Workshop / Arup",
+    "design": "将博物馆、水族馆、天文馆、科研和公共教育组织在一座生态可见的公共机构中。",
+    "concept": "把屋顶、景观、展览和建筑设备转化为可学习的生态系统，让建筑承担环境教育功能。",
+    "green": "屋顶约 2.5 英亩的本地植物覆盖、自然通风和雨水策略是项目的核心设计内容，LEED 评级与实际能源、水和维护数据应分开引用。",
+    "site": "建筑位于旧金山金门公园文化机构群中，起伏屋顶模拟地形，同时需要应对风荷载、排水、植被维护和公共客流。",
+    "technical": "绿屋面荷载、防水、排水、植物基底、自然通风和机电联动必须作为完整系统校核，重点记录检修和灌溉路径。"
+  },
+  "wm0": {
+    "url": "https://mcdonoughpartners.com/projects/adam-joseph-lewis-center-for-environmental-studies-oberlin-college/",
+    "source": "William McDonough + Partners / Oberlin College",
+    "credit": "William McDonough + Partners",
+    "design": "把环境研究中心设计成教学、办公、景观和能源系统共同运行的学习基础设施。",
+    "concept": "让风、水、土壤、植物、能源和建筑运行被使用者看见并参与，建筑成为课程和运营的一部分。",
+    "green": "自然采光、生态景观、可再生能源和水循环构成设计目标，净正能源或净正水的说法必须注明统计边界、年份和实测依据。",
+    "site": "建筑与校园景观、雨水系统和户外教学空间共同组织，场地生态过程需要和建筑入口、课堂及维护团队连接。",
+    "technical": "建筑围护、能源设备、雨水景观、监测仪表和教学界面需要同步调试，核对设备维护、数据可视化和运营责任。"
+  },
+  "wm1": {
+    "url": "https://mcdonoughpartners.com/projects/ford-rouge-center-landscape-master-plan/",
+    "source": "William McDonough + Partners / Ford Rouge Center Landscape Master Plan",
+    "credit": "William McDonough + Partners",
+    "design": "将大型工业基地的屋面、湿地、植被水道和生产环境放进同一套景观与雨洪管理框架。",
+    "concept": "把雨水从需要尽快排走的废物流转化为场地基础设施、生态修复和员工环境的一部分。",
+    "green": "绿色屋顶、植被系统和水体滞蓄具有削减径流与改善栖息地的设计目标，成本节省和水质成效必须区分设计方口径与独立评估。",
+    "site": "项目面向工业园区尺度的硬化地面、污染风险、生产交通和雨洪路径，生态设施需要与车辆、消防和维护网络协调。",
+    "technical": "屋面荷载、防水、湿地水质、溢流路径、植被维护和污染控制应按降雨、土壤、工业安全和全寿命成本核算。"
+  },
+  "wm2": {
+    "url": "https://www.nasa.gov/wp-content/uploads/2023/06/arc-building-n232-platinum-tagged.pdf",
+    "source": "NASA Ames Research Center / Building N232 Project Profile",
+    "credit": "NASA / William McDonough + Partners",
+    "design": "以办公建筑为实验场，把高性能围护、能源、水、监测和既有场地保护组合为可持续运行系统。",
+    "concept": "设计阶段就把传感器、调试、使用者和运营团队纳入建筑性能闭环，让运行数据反馈后续决策。",
+    "green": "可再生能源、水管理和高性能系统属于项目目标与项目报告描述，净正能源或净正水需注明燃料、电网、边界和计量周期。",
+    "site": "项目位于 NASA Ames Research Center 既有园区，应同时处理既有道路、树木、基础设施、安保和科研使用连续性。",
+    "technical": "围护气密、能源系统、燃料电池或可再生能源、水回用、控制系统和调试流程需按 NASA 报告逐项核对。"
+  },
+  "wm3": {
+    "url": "https://mcdonoughpartners.com/projects/icehouse/",
+    "source": "William McDonough + Partners / ICEhouse",
+    "credit": "William McDonough + Partners",
+    "design": "用可拆卸、可重复利用的构件搭建临时展亭，展示材料循环和面向未来使用的设计方法。",
+    "concept": "把建筑看成可拆解的材料系统，构件在展览结束后应有明确的再使用、回收和责任路径。",
+    "green": "循环材料和可逆连接是设计主张，只有在材料成分、拆解工时、运输和实际去向得到记录时，才能评价循环成效。",
+    "site": "临时展亭需要适应展览场地的人流、运输、地面承载、雨水和拆装条件，使用期限决定构件防护与维护策略。",
+    "technical": "轻型框架、可逆连接、材料标识、构件编号、拆装顺序和储运方式是项目技术重点，需核对防火、抗风和再利用接口。"
+  },
+  "wm4": {
+    "url": "https://mcdonoughpartners.com/projects/apex-clean-energy-headquarters/",
+    "source": "William McDonough + Partners / Apex Clean Energy Headquarters",
+    "credit": "William McDonough + Partners",
+    "design": "把清洁能源企业总部设计成工作、交流、健康和环境性能协同的办公场所。",
+    "concept": "以材料健康、自然光、室内空气、能源和员工使用体验共同定义办公质量。",
+    "green": "项目资料强调能源效率、材料选择和健康工作环境，净正能源等表述应明确是设计目标、认证结果还是运行期计量。",
+    "site": "总部场地需要处理城市交通、公共入口、户外活动、雨水和设备维护，景观与办公运营应形成连续管理边界。",
+    "technical": "围护、遮阳、照明、通风、材料成分、能源计量和可维护节点需要建立清单，重点核对设备调试和室内空气质量。"
+  },
+  "wm5": {
+    "url": "https://mcdonoughpartners.com/projects/park-2020-master-plan/",
+    "source": "William McDonough + Partners / Park 20|20 Master Plan",
+    "credit": "William McDonough + Partners",
+    "design": "以园区总体规划把办公、公共空间、生态景观、能源和水系统组织成可持续的工作社区。",
+    "concept": "将 Cradle to Cradle 的材料、能源、水和社会价值框架扩展到园区尺度，关注建筑之间的系统关系。",
+    "green": "园区绿化、雨水管理、材料健康和能源策略属于规划目标，不能把园区认证或单体项目目标直接当作整体运行绩效。",
+    "site": "园区尺度需要协调地块分期、步行与自行车网络、公共交通、生态水系统、物流和长期运营组织。",
+    "technical": "基础设施分期、雨洪、景观灌溉、材料护照、能源计量和建筑接口应形成可追踪的园区管理系统。"
+  },
+  "lv0": {
+    "url": "https://www.lacatonvassal.com/index.php?idp=80",
+    "source": "Lacaton & Vassal / Grand Parc Bordeaux",
+    "credit": "Lacaton & Vassal / Frédéric Druot / Christophe Hutin",
+    "design": "保留三栋居住中的社会住宅，通过扩展阳台和冬季花园改善面积、采光、视野和居住弹性。",
+    "concept": "把既有结构、居民连续居住、空间增量和气候缓冲同时作为改造目标，减少拆除和搬迁。",
+    "green": "保留主体结构可避免部分拆除和新建材料需求，冬季花园可能改善使用选择，但碳、能耗和成本比较必须对应同一功能基准。",
+    "site": "项目嵌入既有住宅区，施工期间居民仍在场，交通、公共空间、消防疏散和施工安全必须与扩建同步组织。",
+    "technical": "外围自承重结构、阳台、冬季花园、遮阳、排水和分期施工共同构成技术系统，重点核对热桥、防火、抗风和清洁。"
+  },
+  "lv1": {
+    "url": "https://www.lacatonvassal.com/index.php?idp=56",
+    "source": "Lacaton & Vassal / Bois-le-Prêtre",
+    "credit": "Lacaton & Vassal / Frédéric Druot",
+    "design": "在既有住宅塔楼外增加阳台和冬季花园，扩大居住空间并改善光线、视野和室内外关系。",
+    "concept": "通过外围增量改变住宅品质，保留原有结构和居民生活连续性。",
+    "green": "既有结构保留减少拆除，新增缓冲空间有助于季节性调节，但夏季过热、冬季热损失和长期维护必须单独计算。",
+    "site": "高层塔楼改造要协调居民出入口、施工脚手、消防救援、周边空间和高空作业安全。",
+    "technical": "自承重扩建、露台、可封闭冬季花园和原楼连接节点需要核对结构、热桥、排水、抗风、消防和施工分期。"
+  },
+  "lv2": {
+    "url": "https://www.lacatonvassal.com/data/documents/20260605-163217A%26B.pdf",
+    "source": "Lacaton & Vassal / Cap Ferret interview",
+    "credit": "Lacaton & Vassal",
+    "design": "住宅顺应成熟松树和沙丘场地布置，把既有树木、地形和光影作为空间组织的起点。",
+    "concept": "先识别不可替代的场地价值，再放置建筑和基础设施，避免通过清场获得规整基地。",
+    "green": "保留树木和减少场地扰动具有生态和材料节约价值，实际效果仍取决于根系保护、施工路线、土壤和长期维护。",
+    "site": "沙丘、松林、风、雨水和地形共同决定落位、基础和步行路径，施工阶段的树木保护应写入工程组织。",
+    "technical": "基础避让、施工荷载、树根保护、排水、防火、抗风和木材维护需要与场地调查共同确定。"
+  },
+  "lv3": {
+    "url": "https://www.lacatonvassal.com/index.php?idp=76",
+    "source": "Lacaton & Vassal / Mulhouse 59 dwellings",
+    "credit": "Lacaton & Vassal / Frédéric Druot",
+    "design": "以工业化构件和冬季花园扩展 59 套社会住宅的使用范围，为住户提供可调节的中间空间。",
+    "concept": "将面积、阳光、通风和使用选择作为社会住宅品质，而不是只满足最小面积标准。",
+    "green": "冬季花园兼作缓冲和季节性活动空间，性能取决于朝向、遮阳、开窗、围护边界和住户使用方式。",
+    "site": "住宅组团需要处理公共入口、商铺、居民共享空间、施工物流和邻里关系，新增空间不能阻断原有通行。",
+    "technical": "工业化围护、玻璃中间空间、遮阳、自然通风、排水和可维护节点需要共同核对过热、结露和清洁。"
+  },
+  "lv4": {
+    "url": "https://lacatonvassal.com/data/documents/20140218-125548LV_FchA4_Culture_PDT2_bd.pdf",
+    "source": "Lacaton & Vassal / Palais de Tokyo project dossier",
+    "credit": "Lacaton & Vassal",
+    "design": "通过分期、低介入和必要的安全与通行更新释放既有文化建筑的巨大空间。",
+    "concept": "保留既有空间的粗粝尺度和可重新编排能力，让展览、表演和活动共享一个开放框架。",
+    "green": "适应性再利用保留既有结构和材料，减少拆除的价值需要与新增设备、消防、照明和长期运营负荷一起评估。",
+    "site": "项目位于巴黎城市文化轴线，公共入口、展览人流、后勤和邻近公共空间需要分时组织。",
+    "technical": "既有结构、疏散、消防、无障碍、艺术品环境、照明和设备检修必须通过低介入改造同时解决。"
+  },
+  "lv5": {
+    "url": "https://www.lacatonvassal.com/index.php?idp=61",
+    "source": "Lacaton & Vassal / FRAC Grand Large",
+    "credit": "Lacaton & Vassal",
+    "design": "保留原船厂大厅，并在旁边增设新建筑，为大型活动、展览和服务功能建立互补关系。",
+    "concept": "新旧并置允许不同尺度和环境条件共存，不需要把旧大厅压缩成常规展厅。",
+    "green": "保留旧大厅可避免部分拆除，新增建筑的材料、围护和运行负荷仍需与旧厅的适用活动和环境控制分别核算。",
+    "site": "项目位于敦刻尔克港区，旧厂房尺度、海风、盐雾、公共步行、物流和滨水环境共同决定布局。",
+    "technical": "新旧两体量的独立或联用、公共动线、围护热工、消防、排水、维护和大型展品运输是关键技术问题。"
+  },
+  "syh0": {
+    "url": "https://www.supatelier.com/cn/projects/588",
+    "source": "SUP Atelier / 北京动物园水禽馆",
+    "credit": "SUP Atelier / 清华大学建筑学院",
+    "design": "以小体量、围护性能和被动策略控制科普展馆负荷，建筑系统服务于动物观察和公众教育。",
+    "concept": "将低负荷目标转化为可检查的围护、遮阳、通风和设备协同，而不是增加复杂设备。",
+    "green": "项目以零能零碳为设计目标，公开资料不足以证明持续运行期达到该目标，应记录客流、动物环境和全年能耗边界。",
+    "site": "动物园客流、动物栖息环境、植被、水体和展馆朝向共同影响采光、通风、噪声和遮阳。",
+    "technical": "围护热工、气密、遮阳、自然通风、设备选型、动物环境控制和分项计量需要通过测试与运行调试验证。"
+  },
+  "syh1": {
+    "url": "https://www.archdaily.com/zh/907519/bei-jing-xu-hui-ling-tan-kong-jian-shi-fan-xiang-mu-su-po-jian-zhu-gong-zuo-shi",
+    "source": "ArchDaily 中文 / SUP Atelier",
+    "credit": "SUP Atelier / ArchDaily 中文（摄影署名见 ArchDaily 原页）",
+    "design": "用约 157 平方米的装配式木结构示范建筑展示低碳建造、环境监测和可调节围护。",
+    "concept": "将设计、建造、测试和反馈组织成可见的示范流程，让运行数据成为建筑教育内容。",
+    "green": "木结构、碳化木双层表皮、光伏、热泵、自然采光和热压通风构成项目策略，零碳表述需明确评价边界和运行年份。",
+    "site": "北京顺义的冬冷夏热气候要求同时处理冬季保温、夏季遮阳、下沉庭院排水和预制构件运输。",
+    "technical": "装配式木结构连接、防火、气密、光伏并网、热泵、传感器和控制系统需要建立可维护的节点与数据接口。",
+    "photo": "images/projects/syh/1.jpg",
+    "gallery": [
+      {
+        "title": "undefined 项目主图",
+        "path": "images/projects/syh/1.jpg",
+        "original": "",
+        "url": "https://www.archdaily.com/zh/907519/bei-jing-xu-hui-ling-tan-kong-jian-shi-fan-xiang-mu-su-po-jian-zhu-gong-zuo-shi",
+        "source": "ArchDaily 中文 / SUP Atelier",
+        "credit": "SUP Atelier / ArchDaily 中文（摄影署名见 ArchDaily 原页）",
+        "status": "已收录"
+      }
+    ]
+  },
+  "syh2": {
+    "url": "https://www.archdaily.com/893245/village-lounge-of-shangcun-sup-atelier?is_allowed_bot=true",
+    "source": "ArchDaily / SUP Atelier；图纸由 SUP Atelier 官网项目页补充",
+    "credit": "SUP Atelier（事务所项目页图片，摄影署名以原页为准）",
+    "design": "在废墟老宅上用竹伞单元和乌篷形成村口半室外客厅，恢复日常交流和集体活动场所。",
+    "concept": "把村民参与、材料可得性和建造过程转化为公共空间的社会基础。",
+    "green": "竹材和半室外空间可能减少材料与运行负荷，低碳价值取决于竹材来源、耐久、维护和替换频率。",
+    "site": "既有宅基地、村路、树木、雨水和村民日常路径决定空间位置，建造与后续运营都需要社区参与。",
+    "technical": "竹伞单元、连接节点、含水率、防腐防虫、抗风、排水和夜间照明需要建立定期检查和更换计划。",
+    "photo": "images/projects/syh/shangcun-1.png",
+    "gallery": [
+      {
+        "title": "尚村竹篷乡堂现场图 1",
+        "path": "images/projects/syh/shangcun-1.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier；摄影署名以原页为准",
+        "status": "已收录"
+      },
+      {
+        "title": "尚村竹篷乡堂现场图 2",
+        "path": "images/projects/syh/shangcun-2.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier；摄影署名以原页为准",
+        "status": "已收录"
+      },
+      {
+        "title": "尚村竹篷乡堂现场图 3",
+        "path": "images/projects/syh/shangcun-3.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier；摄影署名以原页为准",
+        "status": "已收录"
+      },
+      {
+        "title": "尚村竹篷乡堂现场图 4",
+        "path": "images/projects/syh/shangcun-4.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier；摄影署名以原页为准",
+        "status": "已收录"
+      }
+    ],
+    "drawings": [
+      {
+        "title": "尚村竹篷乡堂图纸 1",
+        "path": "images/projects/syh/shangcun-drawing-1.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier",
+        "status": "已收录"
+      },
+      {
+        "title": "尚村竹篷乡堂图纸 2",
+        "path": "images/projects/syh/shangcun-drawing-2.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier",
+        "status": "已收录"
+      },
+      {
+        "title": "尚村竹篷乡堂图纸 3",
+        "path": "images/projects/syh/shangcun-drawing-3.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier",
+        "status": "已收录"
+      },
+      {
+        "title": "尚村竹篷乡堂图纸 4",
+        "path": "images/projects/syh/shangcun-drawing-4.png",
+        "url": "https://www.supatelier.com/cn/projects/567",
+        "source": "SUP Atelier 官网项目页",
+        "credit": "SUP Atelier",
+        "status": "已收录"
+      }
+    ]
+  },
+  "syh3": {
+    "url": "https://www.supatelier.com/cn/projects/581",
+    "source": "SUP Atelier / 龙湖超低能耗建筑主题馆",
+    "credit": "SUP Atelier（事务所项目页）",
+    "design": "通过覆土、控制开口和中庭组织一座北方展陈建筑，降低围护热损失并保持公共展示性。",
+    "concept": "用形体和围护的减法先控制负荷，再配置采光、排热和设备系统。",
+    "green": "项目资料提到被动房设计及建成认证，认证重点与全年运行零能耗不同，需分别记录气密、采暖需求、过热和实际能耗。",
+    "site": "高碑店寒冷气候和展陈客流要求处理覆土屋面排水、天窗维护、公共入口、冬季风雪和植被管理。",
+    "technical": "覆土防水、热桥、天窗排热、百叶控制、气密节点、消防疏散和机械系统调试是重点。",
+    "photo": "images/projects/syh/581.png",
+    "gallery": [
+      {
+        "title": "undefined 项目主图",
+        "path": "images/projects/syh/581.png",
+        "original": "",
+        "url": "https://www.supatelier.com/cn/projects/581",
+        "source": "SUP Atelier / 龙湖超低能耗建筑主题馆",
+        "credit": "SUP Atelier（事务所项目页）",
+        "status": "已收录"
+      }
+    ]
+  },
+  "syh4": {
+    "url": "https://www.gooood.cn/yunzhai-community-center-china-by-sup-atelier-of-thad.htm",
+    "source": "谷德设计网 / SUP Atelier Yunzhai Community Center",
+    "credit": "SUP Atelier / 谷德设计网",
+    "design": "以方形砖墙和圆形镂空砖院组织云寨村社区中心，提供可穿行的庭院、半室外和分时使用空间。",
+    "concept": "将运营管理纳入建筑设计，通过分时分区开放降低日常维护和能源负担。",
+    "green": "庭院遮阳、砖材热惰性和自然通风具有被动调节潜力，实际舒适与能耗要结合使用率和季节监测。",
+    "site": "平原村庄的入口、雨水、村路、无障碍和集体活动路径围绕院落展开，场地排水和夜间照明需同步设计。",
+    "technical": "镂空砖墙、遮阳防雨、屋面排水、分区设备、可维护照明和运营控制是项目的主要技术节点。"
+  },
+  "syh5": {
+    "url": "https://www.supatelier.com/cn/projects/592",
+    "source": "SUP Atelier / 寿宁竹管垅茶青交易市场",
+    "credit": "SUP Atelier（事务所项目页）",
+    "design": "以本地生竹构成季节性茶青交易空间，用大跨遮蔽容纳装卸、交易和集体活动。",
+    "concept": "在方案阶段明确建筑的季节性使用、材料寿命和拆解去向，把寿命终点纳入设计。",
+    "green": "本地竹材、自然通风和可拆解逻辑具有资源优势，碳足迹、耐久和拆解效果仍需材料与运行记录支持。",
+    "site": "茶青季节性客流、装卸车辆、山地雨水、硬化场地和遮雨路径决定市场布局与排水。",
+    "technical": "生竹约 18 米跨度属于事务所资料口径，需重点核对含水率、防腐、节点、抗风、结构安全、检查周期和拆解方案。",
+    "photo": "images/projects/syh/592.png",
+    "gallery": [
+      {
+        "title": "undefined 项目主图",
+        "path": "images/projects/syh/592.png",
+        "original": "",
+        "url": "https://www.supatelier.com/cn/projects/592",
+        "source": "SUP Atelier / 寿宁竹管垅茶青交易市场",
+        "credit": "SUP Atelier（事务所项目页）",
+        "status": "已收录"
+      }
+    ]
+  },
+  "ky0": {
+    "url": "https://trhamzahyeang.co/about-us/",
+    "source": "T.R. Hamzah & Yeang / Roof-Roof House",
+    "credit": "T.R. Hamzah & Yeang",
+    "design": "以曲面百叶、翼墙和水体构成湿热住宅的遮阳、导风和降温系统。",
+    "concept": "把屋面、开口、导风构件和水体按季节联动研究，而不是分别添加遮阳和景观设备。",
+    "green": "蒸发冷却和自然通风具有被动降温潜力，实际贡献受湿度、风速、水质和维护影响，不能脱离气候数据评价。",
+    "site": "住宅朝向、庭院、水体、植被和周边风环境共同决定开口与活动空间布局。",
+    "technical": "百叶、翼墙、排水、水池循环、蚊虫控制、雨季溢流和可调构件维护需要专项核对。"
+  },
+  "ky1": {
+    "url": "https://www.archdaily.com/774098/ad-classics-menara-mesiniaga-t-r-hamzah-and-yeang-sdn-bhd",
+    "source": "ArchDaily AD Classics / Aga Khan Award",
+    "credit": "T.R. Hamzah & Yeang / ArchDaily（摄影署名见 ArchDaily 原页）",
+    "design": "在赤道高层办公中，把服务核、遮阳、空中庭园和通风路径组合起来，减少东西向得热并引入室外体验。",
+    "concept": "将交通核和绿化平台视为环境基础设施，建筑形体与太阳路径共同决定办公舒适。",
+    "green": "空中庭园、分区铝百叶和通风天井具有遮阳、蒸散和自然通风潜力，能耗、灌溉和热舒适仍需运行数据验证。",
+    "site": "梳邦再也的高温、强日照、暴雨和高层风环境决定绿化平台、排水、幕墙和设备维护条件。",
+    "technical": "东侧服务核、西侧遮阳、铝百叶、庭园荷载、排水、防火和幕墙节点需要分别核对。",
+    "photo": "images/projects/ky/1.jpg",
+    "gallery": [
+      {
+        "title": "undefined 项目主图",
+        "path": "images/projects/ky/1.jpg",
+        "original": "",
+        "url": "https://www.archdaily.com/774098/ad-classics-menara-mesiniaga-t-r-hamzah-and-yeang-sdn-bhd",
+        "source": "ArchDaily AD Classics / Aga Khan Award",
+        "credit": "T.R. Hamzah & Yeang / ArchDaily（摄影署名见 ArchDaily 原页）",
+        "status": "已收录"
+      }
+    ]
+  },
+  "ky2": {
+    "url": "https://www.e-architect.com/singapore/editt-tower",
+    "source": "e-architect / EDITT Tower",
+    "credit": "T.R. Hamzah & Yeang / e-architect（方案图）",
+    "design": "以连续绿化坡道、雨水、灰水和光伏构成城市生态高层的竞赛原型。",
+    "concept": "把绿化、水、能源和公共可达性写成可核查的量化指标，同时展示概念设计的限制。",
+    "green": "约 55% 灰水回用和约 40% 光伏供电属于竞赛设计目标，项目未建成，没有运行数据可验证。",
+    "site": "新加坡高密度市中心需要处理公共入口、坡道连续性、消防疏散、街道界面和维护物流。",
+    "technical": "未建成方案的结构、设备容量、灰水处理、光伏、消防和维护接口只能作为概念核对，不能当作施工做法。",
+    "photo": "images/projects/ky/2.jpg",
+    "gallery": [
+      {
+        "title": "EDITT Tower 竞赛方案透视图",
+        "path": "images/projects/ky/2.jpg",
+        "original": "https://www.e-architect.com/wp-content/uploads/2010/04/editt-tower-singapore-building-design.jpg",
+        "url": "https://www.e-architect.com/singapore/editt-tower",
+        "source": "e-architect / T.R. Hamzah & Yeang",
+        "credit": "T.R. Hamzah & Yeang（设计方案图，摄影署名不适用）",
+        "status": "已收录"
+      }
+    ],
+    "original": "https://www.e-architect.com/wp-content/uploads/2010/04/editt-tower-singapore-building-design.jpg"
+  },
+  "ky3": {
+    "url": "https://www.nlb.gov.sg/main/about-us/national-library-building",
+    "source": "National Library Board Singapore / T.R. Hamzah & Yeang",
+    "credit": "T.R. Hamzah & Yeang（事务所项目页）",
+    "design": "以双塔体量、通风中庭、遮阳百叶和公共平台回应热带高密度城市中的图书馆使用。",
+    "concept": "把体量间的空隙作为公共空间、采光和通风资源，而不是剩余空间。",
+    "green": "自然通风、遮阳和公共绿化具有降低部分负荷的潜力，图书保护、高湿、暴雨和空调运行边界需要一起核对。",
+    "site": "城市公共建筑的入口广场、遮雨路径、周边风场、交通换乘和公共活动决定两塔之间的开放空间。",
+    "technical": "屋顶百叶、幕墙、空调、防潮、藏书环境、消防和雨水排放需要建立联合运行策略。",
+    "photo": "images/projects/ky/3.webp",
+    "gallery": [
+      {
+        "title": "undefined 项目主图",
+        "path": "images/projects/ky/3.webp",
+        "original": "",
+        "url": "https://trhamzahyeang.co/portfolio-item/national-library-singapore/",
+        "source": "National Library Board Singapore / T.R. Hamzah & Yeang",
+        "credit": "T.R. Hamzah & Yeang（事务所项目页）",
+        "status": "已收录"
+      }
+    ]
+  },
+  "ky4": {
+    "url": "https://trhamzahyeang.co/about-us/",
+    "source": "T.R. Hamzah & Yeang / Solaris @one-north",
+    "credit": "T.R. Hamzah & Yeang（事务所项目页）",
+    "design": "用连续植栽坡道、对角光井和可调玻璃百叶把研发办公园区组织成可步行的立体生态系统。",
+    "concept": "绿化路径同时承担生态廊道、工作者日常通道和公共交流空间功能。",
+    "green": "公开策略包含约 1.5 公里植栽坡道、雨水回用和光井，灌溉量、能耗、维护和植物成活率应以运行记录核验。",
+    "site": "one-north 园区的高密度办公、公共交通、热带暴雨、风环境和分期运营决定坡道与公共空间布局。",
+    "technical": "光井、自动百叶、植栽荷载、灌溉、屋面排水、防水、抗风和手动故障模式需要重点检查。",
+    "photo": "images/projects/ky/4.webp",
+    "gallery": [
+      {
+        "title": "undefined 项目主图",
+        "path": "images/projects/ky/4.webp",
+        "original": "",
+        "url": "https://trhamzahyeang.co/portfolio-item/solaris-fusionopolis/",
+        "source": "T.R. Hamzah & Yeang / Solaris @one-north",
+        "credit": "T.R. Hamzah & Yeang（事务所项目页）",
+        "status": "已收录"
+      }
+    ]
+  },
+  "ky5": {
+    "url": "https://trhamzahyeang.co/about-us/",
+    "source": "T.R. Hamzah & Yeang / Great Ormond Street Hospital Extension",
+    "credit": "T.R. Hamzah & Yeang（事务所项目页）",
+    "design": "在儿童医院扩建中尝试用烟道墙、绿化屋面和混合通风改善环境，同时保留机械系统兜底。",
+    "concept": "医疗建筑中的被动策略必须服从感染控制、压力梯度、连续运行和儿童使用体验。",
+    "green": "绿屋面和混合通风是项目设计策略，医疗运行中的能耗、空气质量、过滤和舒适表现需要独立监测。",
+    "site": "医院扩建受既有楼、救护交通、患者流线、邻接建筑和施工期间连续运营约束。",
+    "technical": "烟道墙、压力梯度、过滤、消防、机械切换、绿屋面和维护路径要由医疗、机电和感染控制团队共同核对。",
+    "photo": "images/projects/ky/5.webp",
+    "gallery": [
+      {
+        "title": "undefined 项目主图",
+        "path": "images/projects/ky/5.webp",
+        "original": "",
+        "url": "https://trhamzahyeang.co/portfolio-item/great-ormond-street-hospital/",
+        "source": "T.R. Hamzah & Yeang / Great Ormond Street Hospital Extension",
+        "credit": "T.R. Hamzah & Yeang（事务所项目页）",
+        "status": "已收录"
+      }
+    ]
+  },
+  "gm0": {
+    "url": "https://www.pritzkerprize.com/laureates/2002",
+    "source": "Pritzker Architecture Prize / Glenn Murcutt 2002",
+    "credit": "Glenn Murcutt / The Pritzker Architecture Prize",
+    "design": "住宅沿海岸场地布置，以屋面、开口、遮阳和轻型构造回应太阳、风、视野和日常生活。",
+    "concept": "让建筑皮肤随季节和使用变化，构造尽量少打扰场地并保持可调节性。",
+    "green": "可调遮阳、通风和轻型材料具有被动调节潜力，项目能耗和舒适表现不能由设计描述直接推导。",
+    "site": "Bingie Point 的海风、盐雾、坡地、植被和视线决定落位、屋面方向和室内外边界。",
+    "technical": "屋面、可开启围护、遮阳、抗风、盐雾防护、排水和维护通道需要按海岸环境重新核算。"
+  },
+  "gm1": {
+    "url": "https://www.pritzkerprize.com/laureates/2002",
+    "source": "Pritzker Architecture Prize / Glenn Murcutt 2002",
+    "credit": "Glenn Murcutt / The Pritzker Architecture Prize",
+    "design": "为北澳热带环境中的特定家庭和文化生活建立架空、轻型、可开启的住宅。",
+    "concept": "气候性能、家庭生活和地方文化共同定义空间，形式不能脱离居住者和权利相关者单独复制。",
+    "green": "架空构造、遮阳、自然通风和轻型材料是设计线索，实际舒适、能源和耐久仍需结合热带气候运行记录。",
+    "site": "Eastern Arnhem Land 的热带降雨、湿热、地面条件、原住民文化和家庭使用决定落位与空间边界。",
+    "technical": "架空结构、可开启围护、遮阳、抗风、雨水、虫害、防腐和文化协作要求需要并列核对。"
+  },
+  "gm2": {
+    "url": "https://www.bundanon.com.au/our-stories/architecture/bec/",
+    "source": "Bundanon / Boyd Education Centre",
+    "credit": "Glenn Murcutt / Wendy Lewin / Reginald Lark / Bundanon",
+    "design": "教育中心嵌入自然景观，组织学习、停留、集体活动和对河谷环境的观察。",
+    "concept": "把景观、路径、遮蔽和公共使用与建筑功能一起设计，扩大住宅尺度的场地响应方法。",
+    "green": "建筑与景观的低扰动关系具有环境价值，公共使用下的能源、热舒适、维护和生态影响需要后评估。",
+    "site": "Riversdale 的自然景观、坡地、植被、视线和步行路径决定建筑落位与空间序列。",
+    "technical": "低层构造、遮蔽、排水、无障碍、消防、公共使用耐久和景观维护应同步设计。"
+  },
+  "gm3": {
+    "url": "https://www.pritzkerprize.com/laureates/2002",
+    "source": "Pritzker Architecture Prize / Glenn Murcutt 2002",
+    "credit": "Glenn Murcutt / The Pritzker Architecture Prize",
+    "design": "以轻型框架、架空地板、可调节围护和细致遮阳回应澳大利亚住宅的日照、风和使用变化。",
+    "concept": "住宅通过开口、屏、檐和屋面形成分层皮肤，让居住者参与环境调节。",
+    "green": "自然通风、可调围护和材料节制是设计意图，需区分模拟、访谈和真实运行期的能源与舒适证据。",
+    "site": "住宅与林地、地形、植被和地方气候共同组织，场地调查应先于构造形式。",
+    "technical": "轻型构架、滑动屏、百叶、屋面、排水、耐火、抗风和虫害防护需要按现场条件核对。"
+  },
+  "gm4": {
+    "name": "玛丽·肖特住宅",
+    "en": "Marie Short House",
+    "city": "澳大利亚 · 肯普西附近，新南威尔士州",
+    "year": "1974–1975（初建；后续改造年份另计）",
+    "type": "独立住宅",
+    "intro": "为新南威尔士州乡村气候设计的轻型架空住宅，以弧形金属屋面、可调百叶和分段空间组织回应日照、通风与降雨。项目常被视为马库特成熟设计方法的早期代表。",
+    "strategy": "将屋面、遮阳、开口与架空地板作为被动环境系统组合；建筑依赖使用者按天气与季节操作百叶和开口，不应被描述成无需运行管理的自动化节能方案。",
+    "action": "分别绘制夏季、冬季、强风雨三种运行剖面，标出日照、穿堂风、雨水、虫害防护与百叶操作责任；现场复核朝向和后期改造状态。",
+    "tags": "被动式设计、架空住宅、可调百叶、气候响应",
+    "credit": "Glenn Murcutt / Murcutt Foundation（项目页图片，详细摄影署名以原页面为准）",
+    "photo": "images/projects/gm/marie-short.jpg",
+    "original": "https://images.squarespace-cdn.com/content/v1/6699e0ae4defde571fddf324/7340488d-ce2b-4d19-a289-2fe078536363/PB_050.jpg?format=1500w",
+    "url": "https://www.murcuttfoundation.org/projectspodcasts/project-one-ephnc-39mcc-bcns3",
+    "source": "Glenn Murcutt Architecture Foundation · Marie Short / Murcutt Kempsey House",
+    "design": "弧形屋面、连续百叶和架空地板把采光、遮阳、通风与防雨组织成可调节的住宅剖面。",
+    "concept": "住宅不是封闭的恒温容器；它通过构件开合与居住者的日常操作适应季节和天气。",
+    "green": "被动通风、遮阳和架空减少部分机械调节需求属于设计策略；未取得可比口径的能耗实测数据，不据此宣称零能耗或具体节能比例。",
+    "site": "乡村场地的季节性降雨、地表排水、日照、风向、植被和虫害均影响架空高度与开口使用；涉及洪水风险时需以测绘和工程评估为准。",
+    "technical": "轻型构造、波纹金属屋面、可调百叶和架空地板需要与防风雨、耐腐蚀、虫网、热桥及日常维护协同校核。项目经历后续调整，分析时区分初建与改造阶段。",
+    "gallery": [
+      {
+        "title": "Marie Short House 项目图（Murcutt Foundation）",
+        "path": "images/projects/gm/marie-short.jpg",
+        "original": "https://images.squarespace-cdn.com/content/v1/6699e0ae4defde571fddf324/7340488d-ce2b-4d19-a289-2fe078536363/PB_050.jpg?format=1500w",
+        "url": "https://www.murcuttfoundation.org/projectspodcasts/project-one-ephnc-39mcc-bcns3",
+        "source": "Glenn Murcutt Architecture Foundation",
+        "credit": "项目页图片；摄影署名以原页面标注为准",
+        "status": "已收录"
+      }
+    ],
+    "drawings": [
+      {
+        "title": "项目平面/剖面图",
+        "path": "",
+        "url": "https://www.murcuttfoundation.org/projectspodcasts/project-one-ephnc-39mcc-bcns3",
+        "source": "Glenn Murcutt Architecture Foundation",
+        "credit": "原页面未提供可直接下载的图纸",
+        "status": "待收录"
+      }
+    ]
+  },
+  "gm5": {
+    "url": "https://www.pritzkerprize.com/laureates/2002",
+    "source": "Pritzker Architecture Prize / Glenn Murcutt 2002",
+    "credit": "Glenn Murcutt / The Pritzker Architecture Prize",
+    "design": "以精简的住宅剖面和可调节围护处理澳大利亚气候、光线、风和家庭日常。",
+    "concept": "把结构、遮阳、通风和视线设计成同一套轻型系统，减少不必要的材料和场地干预。",
+    "green": "气候响应和材料节制提供低负荷方向，不能在缺少运行数据时宣称固定节能比例或无需空调。",
+    "site": "场地微气候、植被、地形和生活路径决定建筑与地面的关系，落位应保留必要的生态条件。",
+    "technical": "轻型屋面、可开启门窗、遮阳屏、排水、防腐、抗风、消防和维护通道需要逐项核对。"
+  },
+  "nf0": {
+    "url": "https://www.fosterandpartners.com/projects/willis-faber-and-dumas/",
+    "source": "Foster + Partners / Willis Faber & Dumas",
+    "credit": "Foster + Partners",
+    "design": "以连续玻璃立面贴合不规则街廓，组织开敞办公、屋顶花园和员工公共设施。",
+    "concept": "立面既是城市界面也是办公环境边界，屋顶和泳池将福利、景观和微气候纳入总部设计。",
+    "green": "早期玻璃幕墙与屋顶花园提供采光、视线和公共性，今天复制时必须重新计算热工、眩光、遮阳和运行能耗。",
+    "site": "建筑嵌入伊普斯威奇城市街廓，街道界面、入口、屋顶空间和公共交通共同决定建筑开放性。",
+    "technical": "三层玻璃幕墙、遮阳、屋顶花园、泳池、机电和历史建筑维护需要核对热桥、结露、荷载和更新路径。"
+  },
+  "nf1": {
+    "url": "https://www.fosterandpartners.com/projects/sainsbury-centre-for-visual-arts/",
+    "source": "Foster + Partners / Sainsbury Centre for Visual Arts",
+    "credit": "Foster + Partners",
+    "design": "用焊接钢管桁架和轻型围护形成可变展陈的大跨度文化建筑，并保留未来扩建能力。",
+    "concept": "把结构、设备和展陈变化写进可生长的建筑框架，延长文化建筑的适用寿命。",
+    "green": "可改造结构有助于减少未来拆除和重建，玻璃大厅的得热、眩光和展品照度需要与展陈运行分别核验。",
+    "site": "建筑与东英吉利大学校园、景观和步行系统相连，扩建预留和公共到达关系是场地重点。",
+    "technical": "焊接钢管桁架、玻璃围护、夹板外包、展陈机电和扩建接口需核对防火、热工、维护和替换。"
+  },
+  "nf2": {
+    "url": "https://www.fosterandpartners.com/projects/commerzbank-headquarters/",
+    "source": "Foster + Partners / Commerzbank Headquarters",
+    "credit": "Foster + Partners",
+    "design": "以三角形平面、通高中庭和螺旋空中花园改善高层办公的采光、通风和公共交流。",
+    "concept": "把空中花园做成竖向环境基础设施，而不是把绿化作为表面附加物。",
+    "green": "双层立面、空中花园和可开启面板构成自然通风策略，85% 自然通风和能耗减半等数字需按项目方口径注明并寻找运行数据。",
+    "site": "法兰克福城市核心区的风环境、邻栋距离、公共交通和高层维护条件决定空中花园与幕墙运行。",
+    "technical": "双层幕墙空腔、花园荷载、消防分隔、排烟、灌溉、可开启构件和清洁维护是关键节点。"
+  },
+  "nf3": {
+    "url": "https://www.fosterandpartners.com/projects/reichstag-new-german-parliament/",
+    "source": "Foster + Partners / Reichstag New German Parliament",
+    "credit": "Foster + Partners",
+    "design": "在保留 19 世纪议会建筑的基础上，用玻璃穹顶、反射系统和能源改造重建公共象征。",
+    "concept": "将既有建筑改造、公众参观、自然光和能源系统放进同一个历史建筑更新框架。",
+    "green": "穹顶采光、拔风、热回收和热电联产构成环境策略，CO₂ 减排比例必须注明基准年、能源边界和官方口径。",
+    "site": "议会建筑的公共入口、安保、访客流线、历史保护和城市地标性共同决定穹顶与内部组织。",
+    "technical": "保留结构、玻璃穹顶、反射锥体、热回收、烟控、消防和访客交通需要通过改造工程协同。"
+  },
+  "nf4": {
+    "url": "https://www.fosterandpartners.com/projects/30-st-mary-axe/",
+    "source": "Foster + Partners / 30 St Mary Axe",
+    "credit": "Foster + Partners",
+    "design": "以六边形平面、螺旋中庭和双层幕墙构成高层办公的通风、采光和城市形体系统。",
+    "concept": "把中庭与建筑形体当作通风基础设施，使用自然通风时段并保留机械系统兜底。",
+    "green": "自然通风、双层幕墙和太阳得热控制具有节能潜力，公开宣传的节能比例需要和实际运行数据分开。",
+    "site": "伦敦核心区的风压、噪声、污染、邻栋距离和街道公共空间决定开口与中庭运行边界。",
+    "technical": "双层幕墙空腔、风压、噪声、消防分区、烟控、可开启面板和清洁维护需要专项复核。"
+  },
+  "nf5": {
+    "url": "https://www.fosterandpartners.com/projects/bloomberg/",
+    "source": "Foster + Partners / Bloomberg European Headquarters",
+    "credit": "Foster + Partners",
+    "design": "以铜质遮阳鳍片、花瓣状冷吊顶、置换通风、热电联产和雨水系统组织深进深办公。",
+    "concept": "将立面遮阳、辐射冷却、空气组织和使用者舒适整合到一个高密度办公系统。",
+    "green": "项目资料提到 BREEAM Outstanding、雨水和能源策略，认证得分与实际计量能耗、节水和舒适表现必须分开。",
+    "site": "伦敦城市核心区的步行街巷、公共交通、两栋建筑连接和屋面设备维护共同形成场地条件。",
+    "technical": "铜叶片、冷吊顶、置换通风、热电联产、雨水、声学、消防和控制系统需要联合调试。"
+  },
+  "fk0": {
+    "url": "https://www.archdaily.com/785955/primary-school-in-gando-kere-architecture",
+    "source": "ArchDaily / Kéré Architecture / Aga Khan Award",
+    "credit": "Kéré Architecture / ArchDaily",
+    "design": "用压制黏土砖、抬高金属屋面和开孔天花为高温乡村教室建立低技术的遮阳与排热系统。",
+    "concept": "把社区参与、当地材料和教育空间结合成可由当地劳动力维护的学校原型。",
+    "green": "双层屋面和自然通风有助于降低机械制冷需求，室温、能耗和舒适性仍需按季节、人数和维护状态实测。",
+    "site": "村庄路径、树荫、雨季排水、学生到达和公共活动决定校舍与场地的关系。",
+    "technical": "土砖配比、出檐、勒脚、屋面通风层、连接件、排水、防雨和后续修补是主要技术重点。"
+  },
+  "fk1": {
+    "url": "https://www.kerearchitecture.com/work/building/centre-for-health-and-social-welfare",
+    "source": "Kéré Architecture / Centre for Health and Social Welfare",
+    "credit": "Kéré Architecture",
+    "design": "以庭院、低窗、红土材料和檐口组织乡村医疗空间的候诊、隐私和通风。",
+    "concept": "用空间缓冲改善患者体验，同时明确医疗建筑对洁污分流、感染控制和设备环境的要求。",
+    "green": "庭院遮阳和自然通风可作为公共候诊空间的被动策略，不能替代必要的过滤、压力和机械系统。",
+    "site": "洁污流线、救护到达、庭院边界、遮阳和雨水排放共同决定医疗场地组织。",
+    "technical": "低窗、檐口、排水、材料耐久、机械过滤、压力控制、消防和维护路径需要由医疗专业协同核对。"
+  },
+  "fk2": {
+    "url": "https://www.kerearchitecture.com/work/building/lycee-schorge",
+    "source": "Kéré Architecture / Lycée Schorge",
+    "credit": "Kéré Architecture",
+    "design": "以红土石墙、桉木格栅、风塔和庭院组织大规模中学的遮阳、热容量和集会空间。",
+    "concept": "重复的教室模块围绕公共庭院展开，扩建、教学和社交共享同一空间结构。",
+    "green": "热容量、遮阳和自然通风具有被动调节潜力，风塔效果、格栅积尘和教室舒适应通过模拟与实测核验。",
+    "site": "庭院、集会空间、风沙、雨季排水和学生流线共同决定校园模块的方向和间距。",
+    "technical": "石墙、木格栅、风塔、采光、排水、抗风、清洁和节点耐久是主要技术问题。"
+  },
+  "fk3": {
+    "url": "https://www.serpentinegalleries.org/whats-on/serpentine-pavilion-2017-designed-francis-kere/",
+    "source": "Serpentine Galleries / Kéré Architecture",
+    "credit": "Kéré Architecture / Serpentine Galleries",
+    "design": "用木构墙体、分离屋顶、遮蔽和集水构成伦敦公园中的临时公共空间。",
+    "concept": "把结构、雨水、遮阳和公共活动组织成一套可感知的气候装置。",
+    "green": "可拆装和集水具有循环设计潜力，四个月临时使用期的经验不能直接外推永久建筑，构件去向需有记录。",
+    "site": "公园树木、地面排水、临时无障碍、风雨和人流决定展亭的落位和开放边界。",
+    "technical": "木构连接、漏斗排水、抗风、临时基础、消防、拆装顺序和构件储运需要完整记录。"
+  },
+  "fk4": {
+    "url": "https://www.archdaily.com/924516/rethinking-history-new-architecture-in-burkina-faso",
+    "source": "ArchDaily / Kéré Architecture / Burkina Institute of Technology",
+    "credit": "Kéré Architecture / ArchDaily",
+    "design": "以重复教室模块、错列体量和庭院组织高等教育校园，并用现场浇筑黏土推进本地材料的规模化使用。",
+    "concept": "把模板、教学单元、庭院和校园扩建结合起来，使建造方法与空间模块相互支持。",
+    "green": "屋面雨水储存并用于校园灌溉属于项目策略，洪泛区景观、蓄水量、材料耐久和运行表现需要继续核验。",
+    "site": "洪泛区、校园庭院、雨水路径、芒果园、学生公共空间和分期建设共同决定总体布局。",
+    "technical": "现场浇筑黏土、可重复模板、桉木构件、屋面排水、地下蓄水、防水和维护节点需要试验与施工记录。"
+  },
+  "fk5": {
+    "url": "https://www.kerearchitecture.com/work/building/startup-lions-campus",
+    "source": "Kéré Architecture / Startup Lions Campus",
+    "credit": "Kéré Architecture",
+    "design": "用通风塔、本地石材、遮阳草帘和设备环境控制回应图尔卡纳的高温、多尘和电力不稳。",
+    "concept": "先保证信息技术教学、人员停留和设备安全，再在可用边界内使用被动策略。",
+    "green": "通风塔和本地材料具有资源与负荷优势，设备能耗、粉尘过滤、备用供电和温湿度表现需要运行记录。",
+    "site": "高温、尘土、水资源、偏远交通和社区使用决定建筑朝向、进风、防尘和维护条件。",
+    "technical": "通风塔、过滤、备用供电、遮阳草帘、石材墙体、排水和可更换部件需要建立维护链条。"
+  }
+};
 const projects = {
   "lv": [
     {
@@ -390,3 +1070,13 @@ const projects = {
       ].map(burkinaAsset)
     } : enrich(project))
 };
+Object.values(projects).flat().forEach(project => {
+  const patch = caseOverrides[project.id];
+  if (!patch) return;
+  Object.assign(project, patch);
+  [...(project.gallery || []), ...(project.drawings || [])].forEach(asset => {
+    asset.url = project.url;
+    asset.source = project.source;
+    asset.credit = project.credit || asset.credit;
+  });
+});
