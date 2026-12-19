@@ -106,9 +106,73 @@ function whoCards(cls=''){
     <span class="who-focus">${esc(roles[key].focus)}</span>
   </button>`).join('')}</div>`;
 }
-function photo(project){ const cover = project.photo ? act(`zoom:${project.id}`,`<img src="${esc(project.photo)}" alt="${esc(project.name)}"><span class="zoom">${icon('expand')} \u653e\u5927</span>`,`cover`,`aria-label="\u653e\u5927\u9879\u76ee\u7167\u7247"`) : `<a class="cover missing-cover" href="${esc(project.url)}" target="_blank" rel="noopener noreferrer">${icon('image')}<span>\u4e3b\u56fe\u5f85\u6536\u5f55 \u00b7 \u67e5\u770b\u9879\u76ee\u6765\u6e90</span></a>`; return `${cover}<div class="byline"><span>${esc(project.credit)}</span>${out(project.url,project.source)}</div>${project.gallery?.length ? `<section class="case-assets"><h3>项目现场与效果图</h3><div class="asset-grid">${project.gallery.map(item=>`<article class="asset-card">${item.path ? `<button data-act="zoom-asset:${project.id}:${encodeURIComponent(item.title)}" class="asset-placeholder"><img src="${esc(item.path)}" alt="${esc(item.title)}"></button>` : `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="asset-placeholder">${icon('image')}<span>${esc(item.status || '待收录')}</span></a>`}<strong>${esc(item.title)}</strong><small>${esc(item.credit)} · ${esc(item.source)}</small></article>`).join('')}</div></section><section class="case-assets"><h3>原始工程图</h3><div class="asset-grid">${project.drawings.map(item=>`<article class="asset-card">${item.path ? `<button data-act="zoom-asset:${project.id}:${encodeURIComponent(item.title)}" class="asset-placeholder"><img src="${esc(item.path)}" alt="${esc(item.title)}"></button>` : `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="asset-placeholder">${icon('image')}<span>${esc(item.status || '待收录')}</span></a>`}<strong>${esc(item.title)}</strong><small>${esc(item.credit)} · ${esc(item.source)}</small></article>`).join('')}</div></section>` : ''}`; }
 function tags(project){ return `<div class="tagline">${project.tags.split('、').map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div>`; }
-function gallery(){ return `<div class="gallery">${projects[who].map((project,index) => act(`pick:${index}`,`<div class="project-image">${project.photo ? `<img src="${esc(project.photo)}" alt="">` : `<span class="missing-thumb">\u4e3b\u56fe\u5f85\u6536\u5f55</span>`}<span class="project-index mono">0${index + 1}</span><span class="project-mark">${chosen[who] === index ? icon('check') : ''}</span></div><strong>${esc(project.name)}</strong><small>${esc(project.city)} · ${esc(project.year)}</small>`,'project',`aria-pressed="${chosen[who] === index}"`)).join('')}</div>`; }
+
+function assetSection(project, group, heading) {
+  const cards = (project[group] || []).map((asset, index) => {
+    if (!asset.path || (group === 'gallery' && asset.path === project.photo)) return '';
+    const title = esc(asset.title);
+    const source = asset.url ? out(asset.url, asset.source || '来源') : esc(asset.source);
+    return `<article class="asset-card">
+      <button data-act="zoom-asset:${project.id}:${group}:${index}" class="asset-preview" aria-label="放大${title}">
+        <img src="${esc(asset.path)}" alt="${title}" loading="lazy">
+      </button>
+      <strong>${title}</strong>
+      <small>${asset.credit && asset.credit !== asset.source ? esc(asset.credit) + ' · ' : ''}${source}</small>
+    </article>`;
+  }).join('');
+  if (!cards) return '';
+  return `<section class="case-assets case-${group}"><h3>${esc(heading)}</h3><div class="asset-grid">${cards}</div></section>`;
+}
+
+function drawingSummary(project) {
+  if (project.drawings?.length) return `图纸 ${project.drawings.length} 张`;
+  return project.diagrams?.length ? '原理示意' : '';
+}
+
+function photo(project) {
+  const main = project.gallery?.find(asset => asset.path === project.photo);
+  const cover = project.photo
+    ? act(`zoom:${project.id}`, `<img src="${esc(project.photo)}" alt="${esc(project.name)}"><span class="zoom">${icon('expand')} 放大</span>`, 'cover', 'aria-label="放大项目图片"')
+    : out(project.url, '查看项目来源');
+  const drawings = assetSection(project, 'drawings', project.drawingLabel || '项目图纸');
+  const gap = drawings ? '' : `<p class="drawing-gap">原始图纸暂缺 · ${out(project.url, '查看项目档案')}</p>`;
+  const jump = drawingSummary(project);
+  return `<div class="asset-actions">
+      ${jump ? act('jump:' + (drawings ? 'drawings' : 'diagrams'), '查看' + jump + ' ↓', 'btn') : ''}
+      ${act('jump:projects', '返回作品列表 ↑', 'link')}
+    </div>
+    ${cover}
+    <div class="byline"><span>${esc(main?.credit || project.credit)}</span>${out(main?.url || project.url, main?.source || project.source)}</div>
+    ${assetSection(project, 'gallery', '项目现场与效果图')}
+    ${drawings}
+    ${assetSection(project, 'maps', '参观导览')}
+    ${assetSection(project, 'diagrams', '设计原理示意')}
+    ${gap}`;
+}
+
+function gallery() {
+  const cards = projects[who].map((project, index) => {
+    const thumb = project.photo ? `<img src="${esc(project.photo)}" alt="">` : '<span class="missing-thumb">主图暂缺</span>';
+    const summary = drawingSummary(project);
+    const selected = chosen[who] === index;
+    return act(`pick:${index}`, `<div class="project-image">${thumb}
+      <span class="project-index mono">0${index + 1}</span>
+      <span class="project-mark">${selected ? icon('check') : ''}</span>
+      ${summary ? `<span class="asset-count">${summary}</span>` : ''}
+    </div><strong>${esc(project.name)}</strong><small>${esc(project.city)} · ${esc(project.year)}</small>`, 'project', `aria-pressed="${selected}"`);
+  }).join('');
+  return `<div class="gallery">${cards}</div>`;
+}
+
+function jumpToCasePart(part) {
+  const selectors = { projects: '.gallery', detail: '.detail', drawings: '.case-drawings', diagrams: '.case-diagrams' };
+  const target = $(selectors[part]);
+  if (!target) return;
+  target.scrollIntoView({ block: 'start' });
+  (target.querySelector('[aria-pressed="true"]') || target.querySelector('button'))?.focus({ preventScroll: true });
+}
+
 function detail(project,head=true){ const sections=[['设计说明',project.design||project.intro],['设计理念',project.concept],['绿建思维',project.green],['场地处理',project.site],['技术路径',project.technical]].filter(([,text])=>text); return `<article class="detail">${head ? `<div class="eyebrow">${esc(project.type)} · ${esc(project.city)} · ${esc(project.year)}</div><h2>${esc(project.name)}</h2>` : ''}${photo(project)}${tags(project)}<div class="case-depth">${sections.map(([title,text])=>`<section><h3>${esc(title)}</h3><p class="copy">${esc(text)}</p></section>`).join('')}<details><summary>设计策略与应用练习</summary><p class="copy"><b>策略</b> ${esc(project.strategy)}</p><p class="copy"><b>练习</b> ${esc(project.action)}</p></details></div><div class="source-box"><span>资料来源</span>${out(project.url,project.source)}</div></article>`; }
 
 function planPanel(){
@@ -289,7 +353,16 @@ function send(question){
 }
 function clearDrawing(){ if (drawing.startsWith('blob:')) URL.revokeObjectURL(drawing); drawing = ''; filename = ''; sample = false; }
 function resetEvidence(){ evidence = criteria.map(criterion => criterion.evidence.map(() => false)); }
-function openViewer(source,title){ const viewer = $('#viewer'); viewer.innerHTML = `<button class="viewer-close" data-act="close-viewer" aria-label="关闭">${icon('close')}</button><img src="${esc(source)}" alt="${esc(title || '图片预览')}"><p>${esc(title || '')}</p>`; if (typeof viewer.showModal === 'function') viewer.showModal(); else viewer.setAttribute('open',''); }
+function openViewer(source, title, asset) {
+  const viewer = $('#viewer');
+  const caption = esc(title || '图片预览');
+  viewer.innerHTML = `<button class="viewer-close" data-act="close-viewer" aria-label="关闭">${icon('close')}</button>
+    <div class="viewer-scroll"><button data-act="zoom-detail" aria-label="放大细节" aria-pressed="false"><img src="${esc(source)}" alt="${caption}"></button></div>
+    <p>${caption} ${asset?.url ? out(asset.url, asset.source || '查看出处') : ''}</p>`;
+  if (typeof viewer.showModal === 'function') viewer.showModal();
+  else viewer.setAttribute('open','');
+}
+
 function downloadMarkdown(){
   const sections = Object.entries(threads).filter(([,items]) => items?.length).map(([key,items]) => `## ${key}\n\n${items.map(item => `### 提问 · ${item.time || ''}\n\n${item.q}\n\n**回答**\n\n${item.a}`).join('\n\n')}`).join('\n\n');
   if (!sections) { toast('暂无对话可导出。'); return; }
@@ -310,11 +383,44 @@ document.addEventListener('click',event => {
   if (type === 'mode') { mode = value; page = 'talk'; historyThread = ''; selectedTurn = null; persist(); render(); return; }
   if (type === 'who') { if (!ids.includes(value)) return; who = value; studyUrl = studyUrls[who] || ''; historyThread = ''; selectedTurn = null; persist(); render(); return; }
   if (type === 'history') { const index = Number(rest.pop()); historyThread = decodeURIComponent(rest.join(':')); selectedTurn = index; render(); return; }
-  if (type === 'pick') { chosen[who] = Number(value); persist(); render(); return; }
+  if (type === 'pick') {
+    chosen[who] = Number(value);
+    persist();
+    render();
+    jumpToCasePart('detail');
+    return;
+  }
+  if (type === 'jump') { jumpToCasePart(value); return; }
   if (type === 'ask') { send(value); return; }
   if (type === 'check') { const [group,item] = rest.map(Number); if (!evidence[group] || item >= evidence[group].length) return; evidence[group][item] = !evidence[group][item]; persist(); render(true); return; }
-  if (type === 'zoom') { if (value === 'plan' && drawing) openViewer(drawing,filename || '方案图纸'); else { const project = projects[who].find(item => item.id === value); if (project) openViewer(project.photo,project.name); } return; }
-  if (type === 'zoom-asset') { const [projectId,title] = rest; const project = projects[who].find(item => item.id === projectId); const asset = [...(project?.gallery || []), ...(project?.drawings || [])].find(item => item.title === decodeURIComponent(title)); if (asset?.path) openViewer(asset.path,asset.title); return; }
+  if (type === 'zoom') {
+    if (value === 'plan' && drawing) openViewer(drawing, filename || '方案图纸');
+    else {
+      const project = projects[who].find(item => item.id === value);
+      if (project?.photo) openViewer(project.photo, project.name, project.gallery?.find(item => item.path === project.photo) || project);
+    }
+    return;
+  }
+  if (type === 'zoom-asset') {
+    const [projectId, group, index] = rest;
+    const project = projects[who].find(item => item.id === projectId);
+    const asset = project?.[group]?.[index];
+    if (asset?.path) openViewer(asset.path, asset.title, asset);
+    return;
+  }
+  if (type === 'zoom-detail') {
+    const enlarged = button.getAttribute('aria-pressed') !== 'true';
+    const viewport = button.parentElement;
+    const point = button.getBoundingClientRect();
+    const x = event.detail ? (event.clientX - point.left) / point.width : 0.5;
+    const y = event.detail ? (event.clientY - point.top) / point.height : 0.5;
+    button.setAttribute('aria-pressed', String(enlarged));
+    button.setAttribute('aria-label', enlarged ? '适应窗口' : '放大细节');
+    viewport.scrollLeft = x * button.offsetWidth - viewport.clientWidth / 2;
+    viewport.scrollTop = y * button.offsetHeight - viewport.clientHeight / 2;
+    return;
+  }
+
   if (type === 'upload') { $('#upload').click(); return; }
   if (type === 'sample') { clearDrawing(); drawing='images/sample.svg'; filename='庭院住宅示例.svg'; sample=true; evidence=[[true,true,false],[true,false,false],[true,true,true],[true,false,false],[false,false,false]]; persist(); toast('已载入示例方案，勾选栏已按示例填写。'); render(); return; }
   if (type === 'remove') { clearDrawing(); resetEvidence(); persist(); render(); return; }
