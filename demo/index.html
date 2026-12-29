@@ -9,6 +9,15 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
   <script defer src="roles.js"></script>
+  <script defer src="knowledge.js"></script>
+  <script defer src="scoring.js"></script>
+  <script defer src="llm.js"></script>
+  <script defer src="studio.js"></script>
+  <link rel="stylesheet" href="project.css">
+  <script defer src="project.js"></script>
+  <script defer src="markdown-it.min.js"></script>
+  <script defer src="workspace.js"></script>
+  <script defer src="meeting.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -18,7 +27,11 @@
     <section id="context" aria-label="上下文交互区"></section>
   </div>
   <input id="upload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-  <dialog id="viewer" aria-label="图片预览"></dialog>
+  <input id="materials" type="file" multiple accept=".txt,.md,.csv,.jpg,.jpeg,.png,.webp" hidden>
+<input type="file" id="projectDirectory" webkitdirectory multiple hidden>
+<div id="manage" popover="auto" role="group"></div>
+<dialog id="settings" aria-label="模型设置"></dialog>
+<dialog id="viewer" aria-label="图片预览"></dialog>
   <div id="notice" role="status"></div>
 </body>
 </html>
