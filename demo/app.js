@@ -26,7 +26,7 @@ const total = criteria.reduce((count, criterion) => count + criterion.evidence.l
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch { saved = {}; }
 
-const savedPage = saved.page === 'metrics' ? 'audit' : saved.page;
+const savedPage = location.hash === '#reading' ? 'library' : saved.page === 'metrics' ? 'audit' : saved.page;
 let page = ['talk','library','audit'].includes(savedPage) ? savedPage : 'talk';
 let mode = ['idea','review','study'].includes(saved.mode) ? saved.mode : 'idea';
 let who = ids.includes(saved.who) ? saved.who : 'lv';
@@ -328,10 +328,84 @@ function talkDesk(){
   <div class="modes">${Object.entries(modes).map(([key,label]) => act(`mode:${key}`,`${icon(key === 'idea' ? 'talk' : key === 'review' ? 'image' : 'library')}${label}`,`mode-tab${mode === key ? ' active' : ''}`,mode === key ? 'aria-current="page"' : '')).join('')}</div>
   <div class="flow scroll">${content}</div>${dock()}`;
 }
+function readingPanel(){
+  const [lead, ...more] = peopleReadings[who];
+  // A local PDF can open in the current tab even with the download attribute.
+  const localBook = location.protocol === 'file:';
+  const bookAction = localBook ? 'target="_blank" rel="noopener noreferrer"' : 'download="绿建大师-建筑师拓展阅读.pdf"';
+  const options = ids.map(id => `<option value="${esc(id)}"${id === who ? ' selected' : ''}>${esc(roles[id].name)}</option>`).join('');
+  const source = item => `<div class="reading-source">${out(item.url,readingSource(item))}</div>
+      <p class="reading-reference">${esc(item.reference)}</p>`;
+  return `<section class="library-reading" id="reading" aria-labelledby="reading-heading">
+    <header class="reading-header">
+      <h2 id="reading-heading">建筑师拓展阅读</h2>
+      ${act('export-reading',icon('save')+'导出人物资料','link','title="导出当前建筑师的故事和出处（Markdown）"')}
+    </header>
+    <div class="reading-card">
+      <article class="reading-feature">
+        <img class="reading-photo" src="images/architects/${who}.jpg" alt="${esc(role().name)}">
+        <div class="reading-meta">
+          <label class="reading-picker">
+            <select data-reading-picker aria-label="切换建筑师，同步更新拓展阅读与作品">${options}</select>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+          </label>
+          <span class="reading-topic">${esc(lead.topic)}</span>
+        </div>
+        <div class="reading-copy">
+          <h3>${esc(lead.title)}</h3>
+          <p>${esc(lead.body)}</p>
+          ${source(lead)}
+        </div>
+      </article>
+      <details class="reading-more">
+        <summary>
+          <span class="reading-expand">更多故事与访谈 · ${more.length} 则</span>
+          <span class="reading-collapse">收起拓展阅读</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+        </summary>
+        ${more.map(item => `<article class="reading-copy">
+          <span class="reading-topic">${esc(item.topic)}</span>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.body)}</p>
+          ${source(item)}
+        </article>`).join('')}
+        <footer class="reading-note">
+          <p>本栏为公开资料的中文转述。引用原话时，请核对所附原文。</p>
+          <a class="link" data-act="reading-book" href="architect-readings.pdf" ${bookAction}>${icon(localBook?'external':'save')} ${localBook?'打开':'下载'}全部 ${ids.length} 组（PDF）</a>
+        </footer>
+      </details>
+    </div>
+  </section>`;
+}
+function downloadReading(){
+  const contents = readingMarkdown(who,peopleReadings[who],'#') + '\n';
+  const anchor = document.createElement('a');
+  anchor.href = URL.createObjectURL(new Blob([contents],{type:'text/markdown;charset=utf-8'}));
+  anchor.download = role().name + '-拓展阅读.md';
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(anchor.href),1000);
+  toast('已导出当前人物的故事与出处。');
+}
+function selectArchitect(id){
+  if (!ids.includes(id)) return;
+  if (who !== id) { cancelJob('project'); invalidateProject(); }
+  who = id;
+  studyUrl = studyUrls[who] || '';
+  historyThread = '';
+  selectedTurn = null;
+  persist();
+  render();
+  if (page === 'library') revealReadings();
+}
+function revealReadings(){
+  if (matchMedia('(max-width:820px)').matches) {
+    $('.library-reading')?.scrollIntoView({block:'start'});
+  }
+}
 function libraryDesk(){
-  return `${topbar('资料库','浏览本地整理的建筑案例',out('https://www.gooood.cn/','谷德设计网'))}
+  return `${topbar('资料库','查阅建筑师故事、访谈与代表作品',out('https://www.gooood.cn/','谷德设计网'))}
   <div class="flow scroll"><div class="body wide">
-    <section class="library-intro"><div class="eyebrow">ARCHIVE</div><h1>从作品进入对话</h1><p class="lead">在中央浏览案例详情；建筑师统一在右侧选择。选中作品后，可在下方继续讨论。</p></section>
+    ${readingPanel()}
     <div class="section"><div><h2>${esc(role().name)} · 代表作品</h2><small>点击卡片查看详情</small></div></div>
     ${gallery()}
     <div class="detail-wrap">${detail(work())}</div>
@@ -367,6 +441,7 @@ function context(){
   </div>`;
 }
 function render(keepScroll=false){
+  if (page !== 'library' && location.hash === '#reading') history.replaceState(history.state,'',location.href.split('#')[0]);
   if($('#manage').matches(':popover-open'))$('#manage').hidePopover();
   const current = $('#desk .flow');
   const top = keepScroll && current ? current.scrollTop : 0;
@@ -394,23 +469,35 @@ async function send(question){
   historyThread=''; selectedTurn=null; chatErrors.delete(key);
   trackChat(key);
   drafts[key]='';
+  const reading = page === 'library' || kind() === 'idea' ? readingAnswer(value,who) : '';
   if(!modelConfig.online){
+    if (reading) {
+      appendMessage(key,value,reading,'离线 · 人物资料转述');
+      return showTurn();
+    }
     const answer=kind()==='review'?auditAnswer():page==='library'?libraryAnswer(value):kind()==='study'?studyAnswer(value,studyUrl):answerQuestion(value);
     appendMessage(key,value,answer,'离线 · 本地资料');
     return showTurn();
   }
   const cfg={...modelConfig};
-  const {system,history,prompt,images}=chatRequest(value,key);
+  const {system,history,prompt,images}=chatRequest(value,key,reading);
   const job=startJob(key);
   job.question=value;
   showTurn();
+  let fallback='';
   try{
     const attachment=await authorizedText(key,value,cfg,job.signal);
     job.signal.throwIfAborted();
+    // Only substitute a public reading for a failed model call, never a file or approval error.
+    if (!attachment) fallback=reading;
     const answer=await callModel(cfg,system,history,prompt+attachment,images,job.signal);
     job.signal.throwIfAborted();
     appendMessage(key,value,answer,'在线 · '+cfg.model+(images.length?' · 含图纸':''));
   }catch(err){
+    if (fallback && !job.signal.aborted) {
+      appendMessage(key,value,fallback,'在线请求失败 · 已显示资料库原文转述');
+      return;
+    }
     const message=job.signal.aborted?'请求已取消':'在线请求失败：'+err.message;
     chatErrors.set(key,message);
     drafts[key] ||= value;
@@ -457,11 +544,20 @@ document.addEventListener('click',event => {
   if (type === 'meeting') return meeting.open();
   if (type === 'consult') return meeting.consult(value);
   if (workspaceAction(type,value,button)||studioAction(type,value)) return;
-  if (type === 'page') { page = value; historyThread = ''; selectedTurn = null; persist(); render(); return; }
+  if (type === 'page') {
+    page = value; historyThread = ''; selectedTurn = null;
+    persist(); render();
+    if (page === 'library') revealReadings();
+    return;
+  }
   if (type === 'mode') { mode = value; page = 'talk'; historyThread = ''; selectedTurn = null; persist(); render(); return; }
-  if (type === 'who') { if (!ids.includes(value)) return;
-    if(who!==value){cancelJob('project'); invalidateProject();}
-    who = value; studyUrl = studyUrls[who] || ''; historyThread = ''; selectedTurn = null; persist(); render(); return; }
+  if (type === 'who') { selectArchitect(value); return; }
+  if (type === 'export-reading') { downloadReading(); return; }
+  if (type === 'reading-book' && location.protocol !== 'file:' && navigator.onLine === false) {
+    event.preventDefault();
+    toast('下载整本 PDF 需要联网。离线时可用「导出人物资料」保存当前人物的故事和出处。');
+    return;
+  }
   if (type === 'history') { const index = Number(rest.pop()); historyThread = decodeURIComponent(rest.join(':')); selectedTurn = index; render(); return; }
   if (type === 'pick') {
     historyThread=''; selectedTurn=null;
@@ -526,7 +622,22 @@ document.addEventListener('submit',event => {
   }
   send(form.querySelector('textarea').value);
 });
+// Keep the next story above the fixed composer, including on narrow phones.
+document.addEventListener('toggle',event => {
+  const more = event.target;
+  if (!more.matches('.reading-more')) return;
+  if (!more.open) {
+    more.closest('.library-reading').scrollIntoView({block:'start'});
+  } else if (more.querySelector('article').getBoundingClientRect().bottom > $('#desk .dock').getBoundingClientRect().top) {
+    more.scrollIntoView({block:'start'});
+  }
+},true);
 document.addEventListener('change',event => {
+  if (event.target.matches('[data-reading-picker]')) {
+    selectArchitect(event.target.value);
+    $('[data-reading-picker]')?.focus({preventScroll:true});
+    return;
+  }
   if (!event.target.matches('[data-case-picker]')) return;
   const index = Number(event.target.value);
   if (!projects[who][index]) return;
@@ -541,6 +652,9 @@ document.addEventListener('keydown',event => { if (!event.target.matches('[data-
 $('#upload').addEventListener('change',async event => { const file=event.target.files?.[0]; event.target.value=''; if (!file) return; if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 12*1024*1024) { toast('请选择 12 MB 以内的 JPG、PNG 或 WebP 图片。'); return; } const revision=++planRevision, url=URL.createObjectURL(file); const image=new Image(); image.src=url; try { await image.decode(); const encoded=await planData(file); if(revision!==planRevision) return URL.revokeObjectURL(url); clearDrawing(); drawingData=encoded; drawing=url; filename=file.name; sample=false; resetEvidence(); persist(); toast(`已载入 ${file.name}。`); render(); } catch { URL.revokeObjectURL(url); toast('无法读取这张图，请更换图片。'); } });
 $('#viewer').addEventListener('click',event => { if (event.target === $('#viewer')) { $('#viewer').close?.(); $('#viewer').removeAttribute('open'); } });
 
+window.addEventListener('hashchange',() => {
+  if (location.hash === '#reading') $('[data-act="page:library"]')?.click();
+});
 migrateLegacy();
 persist();
 restoreModel().then(()=>{render();if(modelNotice)toast(modelNotice);});
